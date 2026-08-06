@@ -57,6 +57,14 @@ export function Coupon() {
       // Get the email input value
       const email = event.target.elements['email-popup'].value;
     
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Please enter a valid email address.');
+        setLoading(false);
+        return;
+      }
+    
       // EmailJS configuration
       const serviceID = 'service_mcmzjiq';
       const templateID = 'template_8qsfeyn';
@@ -71,12 +79,12 @@ export function Coupon() {
       emailjs.send(serviceID, templateID, templateParams, userID)
         .then((response) => {
           console.log('Email sent successfully!', response.status, response.text);
-          // Optionally, you can show a success message to the user
+          alert('Success! Check your email inbox (and spam folder) for your $100 coupon. The coupon is a button in the email.');
           handleClose();
         })
         .catch((error) => {
           console.error('Error sending email:', error);
-          // Optionally, you can show an error message to the user
+          alert('There was an error sending your coupon. Please try again or contact us directly.');
         })
         .finally(() => {
           setLoading(false);
@@ -113,7 +121,7 @@ export function Coupon() {
                                         <p className="box-border relative shrink-0 mt-5 h-auto max-md:mx-auto text-neutral-500 max-sm:text-center">Enter your email to receive the coupon.</p>
                                         <form onSubmit={handleSubmit}>
                                             <label htmlFor="email-popup" className="sr-only">Enter your email</label>
-                                            <FormInput type="text" placeholder="Enter your email" name="email-popup" className="box-border flex relative flex-col shrink-0 p-2.5 mt-5 rounded border border-solid border-zinc-400 caret-zinc-800 text-[#282828] focus:outline-none focus:ring-1" required={false} />
+                                            <FormInput type="email" placeholder="Enter your email" name="email-popup" className="box-border flex relative flex-col shrink-0 p-2.5 mt-5 rounded border border-solid border-zinc-400 caret-zinc-800 text-[#282828] focus:outline-none focus:ring-1" required={true} />
                                             <div className="box-border flex relative flex-row shrink-0 gap-8 mt-5">
                                                 <button
                                                     type="submit"
